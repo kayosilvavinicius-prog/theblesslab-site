@@ -434,4 +434,9 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit;tex
 if(!('IntersectionObserver' in window))return;var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'hero']=e.isIntersecting});
 s.classList.toggle('hide',!!(vis.offer||vis.final||vis.hero))},{threshold:.15});t.forEach(function(x){if(x)io.observe(x)});})();
 </script>
+<script>(function(){var q=new URLSearchParams(location.search),keep=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"],ex={};keep.forEach(function(k){var v=q.get(k);if(v)ex[k]=v;});
+try{if(Object.keys(ex).length)sessionStorage.setItem("li_utm",JSON.stringify(ex));else ex=JSON.parse(sessionStorage.getItem("li_utm")||"{}");}catch(e){}
+var sck=[ex.utm_source,ex.utm_campaign,ex.utm_medium,ex.utm_content].filter(Boolean).join("|").slice(0,200);
+document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){var u=new URL(a.href);Object.keys(ex).forEach(function(k){u.searchParams.set(k,ex[k]);});if(ex.utm_source)u.searchParams.set("src",ex.utm_source);if(sck)u.searchParams.set("sck",sck);a.href=u.toString();
+a.addEventListener("click",function(){try{fbq("track","InitiateCheckout",{content_name:a.href.indexOf("J108706880L")>-1?"Little Inventors Complete":"Little Inventors Basic",currency:"USD"});}catch(e){}});});})();</script>
 </body></html>
